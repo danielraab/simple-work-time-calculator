@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="de">
 <head>
@@ -21,6 +20,37 @@
             </div>
 
             <div class="row g-5">
+                <div class="col-md-6 col-lg-6">
+                    <form class="needs-validation" novalidate>
+                        <div class="row justify-content-md-center">
+                            <div class="col-sm-6">
+                                <label for="workDate" class="form-label">Date</label>
+                                <input lang="de" type="date" class="form-control" id="workDate" placeholder="" value="" required>
+                                <div class="invalid-feedback">
+                                    Valid date is required.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row justify-content-md-center">
+                            <div class="col-sm-6">
+                                <label for="startTime" class="form-label">Start time</label>
+                                <input type="time" class="form-control" id="startTime" placeholder="" value="" required>
+                                <div class="invalid-feedback">
+                                    Valid time is required.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row justify-content-md-center">
+                            <div class="col-sm-6">
+                                <label for="endTime" class="form-label">End time</label>
+                                <input type="time" class="form-control" id="endTime" placeholder="" value="" required>
+                                <div class="invalid-feedback">
+                                    Valid time is required.
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
 
                 <div class="col-md-6 col-lg-6 order-md-last">
                     <div class="row justify-content-md-center">
@@ -70,37 +100,6 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-6 col-lg-6">
-                    <form class="needs-validation" novalidate>
-                        <div class="row justify-content-md-center">
-                            <div class="col-sm-6">
-                                <label for="workDate" class="form-label">Date</label>
-                                <input lang="de" type="date" class="form-control" id="workDate" placeholder="" value="" required>
-                                <div class="invalid-feedback">
-                                    Valid date is required.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row justify-content-md-center">
-                            <div class="col-sm-4">
-                                <label for="startTime" class="form-label">Start time</label>
-                                <input type="time" class="form-control" id="startTime" placeholder="" value="" required>
-                                <div class="invalid-feedback">
-                                    Valid time is required.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row justify-content-md-center">
-                            <div class="col-sm-4">
-                                <label for="endTime" class="form-label">End time</label>
-                                <input type="time" class="form-control" id="endTime" placeholder="" value="" required>
-                                <div class="invalid-feedback">
-                                    Valid time is required.
-                                </div>
-                            </div>
-                        </div>
-                    </form>
-                </div>
             </div>
         </main>
     </div>
@@ -128,13 +127,48 @@
         // minute: 'numeric', // numeric, 2-digit
         // second: 'numeric', // numeric, 2-digit
     };
+    let timeStringConfig = {
+        //weekday: 'long', // long, short, narrow
+        //day: 'numeric', // numeric, 2-digit
+        //year: 'numeric', // numeric, 2-digit
+        //month: 'long', // numeric, 2-digit, long, short, narrow
+        hour: 'numeric', // numeric, 2-digit
+        minute: 'numeric', // numeric, 2-digit
+        // second: 'numeric', // numeric, 2-digit
+    };
+
+    const defaultTime = {
+        0: 8.25,
+        1: 8.25,
+        2: 8.25,
+        3: 8.25,
+        4: 6.5
+    }
 
     let data = {
-        date: new Date()
+        date: new Date(),
+        start: new Date(),
+        end: null,
+        pause: null,
+        worktime: null, //duration
+        overtime: null
     }
 
     function initData() {
         data.date = new Date();
+        data.start = new Date();
+        data.end = null;
+        data.worktime = null;
+        data.overtime = null;
+    }
+
+    function initDefaultWorktime(date) {
+        
+    }
+
+    function getBreakDuration(date, start, timespan) {
+        return 0;
+        //TODO
     }
 
     //TODO use local storage
@@ -144,27 +178,60 @@
 
 
 
-    function updateOutputFields() {
-        outputDate.innerHTML = data.date.toLocaleString("default", dateStringConfig);
-    }
-    updateOutputFields();
-
-
-    function dateChanged(obj) {
-        data.date = new Date(inputDate.value);
-        updateOutputFields();
-    }
-
     /**
      * only after loading (load from local storage)
      */
     function updateInputFields() {
-        console.log(data.date.toISOString().substr(0, 10));
+        console.log(data.date.getD);
         inputDate.value = data.date.toISOString().substr(0, 10);
+        inputStart.value = data.start.getHours()+":"+data.start.getMinutes()+":00";
     }
     updateInputFields();
 
-    inputDate.addEventListener("change", obj => dateChanged(obj));
+    function updateOutputFields() {
+        outputDate.innerHTML = data.date.toLocaleString("default", dateStringConfig);
+        outputStart.innerHTML = data.start.toLocaleString("default", timeStringConfig);
+        outputEnd.innerHTML = data.end?.toLocaleString("default", timeStringConfig) ?? "todo";
+    }
+    updateOutputFields();
+
+
+    function calculate() {
+        
+    }
+
+
+    function dateTimeChanged(obj) {
+        data.date = inputDate.valueAsDate;
+
+        try {
+            let t = inputStart.value.split(":");
+            data.start.setHours(t[0]);
+            data.start.setMinutes(t[1]);
+            data.start.setSeconds(0);
+        } catch {
+            data.start = null;
+            console.log("TODO error updating start from input")
+        }
+
+        try {
+            t = inputEnd.value.split(":");
+            console.log(t);
+            data.end.setHours(t[0]);
+            data.end.setMinutes(t[1]);
+            data.end.setSeconds(0);
+        } catch {
+            data.end = null;
+            console.log("TODO error updating end from input")
+        }
+
+        calculate();
+        updateOutputFields();
+    }
+
+
+    inputDate.addEventListener("change", obj => dateTimeChanged(obj));
+    inputStart.addEventListener("change", obj => dateTimeChanged(obj));
 </script>
 
 </body>
