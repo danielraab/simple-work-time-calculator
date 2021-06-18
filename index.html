@@ -53,7 +53,7 @@
                             <div class="input-group">
                                 <button id="btnEndTimeClear" class="btn btn-outline-secondary" type="button">Clear</button>
                                 <input type="time" class="form-control" id="endTime" placeholder="" value="" required>
-                                <button id="btnEndTimeNow" class="btn btn-outline-secondary" type="button">Now</button>
+                                <button id="btnEndTimeLive" class="btn btn-outline-secondary" type="button">Live</button>
                             </div>
                             <div class="invalid-feedback">
                                 Valid time is required.
@@ -133,7 +133,8 @@
     let btnStartTimeClear = document.getElementById("btnStartTimeClear")
     let btnStartTimeNow = document.getElementById("btnStartTimeNow")
     let btnEndTimeClear = document.getElementById("btnEndTimeClear")
-    let btnEndTimeNow = document.getElementById("btnEndTimeNow")
+    let btnEndTimeLive = document.getElementById("btnEndTimeLive")
+    let endTimeInterval = null;
 
     let dateStringConfig = {
         weekday: 'long', // long, short, narrow
@@ -358,7 +359,25 @@
         btnStartTimeClear.addEventListener("click", obj => {data.startInput = null; dateOrTimeWasSet(); });
         btnStartTimeNow.addEventListener("click", obj => {data.startInput = new Date(); dateOrTimeWasSet(); });
         btnEndTimeClear.addEventListener("click", obj => {data.endInput = null; dateOrTimeWasSet(); });
-        btnEndTimeNow.addEventListener("click", obj => {data.endInput = new Date(); dateOrTimeWasSet(); });
+
+        btnEndTimeLive.addEventListener("click", obj => {
+            data.endInput = new Date();
+            dateOrTimeWasSet();
+            
+            if(endTimeInterval === null) {
+                btnEndTimeLive.classList.remove("btn-outline-secondary");
+                btnEndTimeLive.classList.add("btn-success");
+                endTimeInterval = setInterval(function () {
+                    data.endInput = new Date();
+                    dateOrTimeWasSet();
+                }, 15000);
+            } else {
+                btnEndTimeLive.classList.remove("btn-success");
+                btnEndTimeLive.classList.add("btn-outline-secondary");
+                clearInterval(endTimeInterval);
+                endTimeInterval = null;
+            }
+        });
     }
 
     function updateLocalStorage() {
