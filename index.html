@@ -76,36 +76,36 @@
                                     <h6 class="my-0">Date</h6>
                                     <small class="text-muted">Date of working</small>
                                 </div>
-                                <span class="text-muted" id="outputDate">Montag 10. Juli 2021</span>
+                                <span class="text-muted" id="outputDate">no Date to display</span>
                             </li>
                             <li class="list-group-item d-flex justify-content-between lh-sm">
                                 <div>
                                     <h6 class="my-0">Start</h6>
                                     <small class="text-muted">Time of start</small>
                                 </div>
-                                <span class="text-muted" id="outputStart">8:00</span>
+                                <span class="text-muted" id="outputStart">no time</span>
                             </li>
                             <li class="list-group-item d-flex justify-content-between lh-sm">
                                 <div>
                                     <h6 class="my-0">End</h6>
                                     <small class="text-muted">Time of ending</small>
                                 </div>
-                                <span class="text-muted" id="outputEnd">17:30</span>
+                                <span class="text-muted" id="outputEnd">no time</span>
                             </li>
                             <li class="list-group-item d-flex justify-content-between bg-light">
                                 <div class="text-danger">
                                     <h6 class="my-0">Pause</h6>
                                     <small>Time discount due to pause</small>
                                 </div>
-                                <span class="text-danger" id="outputPause">-0:35</span>
+                                <span class="text-danger" id="outputPause">no time</span>
                             </li>
                             <li class="list-group-item d-flex justify-content-between">
                                 <strong>Time</strong>
-                                <strong id="outputTime">9:45</strong>
+                                <strong id="outputTime">no time</strong>
                             </li>
                             <li class="list-group-item d-flex justify-content-between">
                                 <span>Overtime</span>
-                                <span class="text-success" id="outputOvertime">0:45</span>
+                                <strong class="text-success" id="outputOvertime">no time</strong>
                             </li>
                         </ul>
                     </div>
@@ -241,6 +241,7 @@
 
         if (data.startInput === null && data.endInput === null) {
             console.log("Please set a start or end time !!!");
+            return;
 
         } else if(data.startInput !== null && data.endInput === null) {
             // calculateFromStart2End();
@@ -266,6 +267,8 @@
             data.workDurationCalc = data.workTimeCalc + data.pauseCalc;
             data.startCalc = addFloatToDate(data.endCalc, -data.workDurationCalc);
         }
+
+        updateLocalStorage();
     }
 
     function readFromFields() {
@@ -313,8 +316,8 @@
         outputEnd.innerHTML = data.endCalc?.toLocaleString("default", timeStringConfig) ?? "";
         outputPause.innerHTML = data.pauseCalc === null ? "" : floatToTimeString(data.pauseCalc);
         outputTime.innerHTML = floatToTimeString(data.workTimeCalc);
-        let overtime = floatToTimeString(data.workTimeCalc-getDefaultWorktime(data.date))
-        outputOvertime.innerHTML = overtime;
+        let overtime = (data.workTimeCalc-getDefaultWorktime(data.date));
+        outputOvertime.innerHTML = floatToTimeString(overtime);
         outputOvertime.classList = "";
         if(overtime > 0) outputOvertime.classList.add("text-success");
         else if(overtime < 0) outputOvertime.classList.add("text-danger");
@@ -358,18 +361,33 @@
         btnEndTimeNow.addEventListener("click", obj => {data.endInput = new Date(); dateOrTimeWasSet(); });
     }
 
+    function updateLocalStorage() {
+        if(data.date !== null) window.localStorage.setItem("date", data.date.getTime().toString());
+        else window.localStorage.removeItem("date");
 
-    //TODO use local storage
+        if(data.startInput !== null) window.localStorage.setItem("start", data.startInput.getTime().toString());
+        else window.localStorage.removeItem("start");
+
+        if(data.endInput !== null) window.localStorage.setItem("end", data.endInput.getTime().toString());
+        else window.localStorage.removeItem("end");
+    }
+
+    function backupFromLocalStorage() {
+        let date = parseInt(window.localStorage.getItem("date"), 10) || null;
+        if(date != null) data.date = new Date(date);
+        let start = parseInt(window.localStorage.getItem("start"), 10) || null;
+        if(start != null) data.startInput = new Date(start);
+        let end = parseInt(window.localStorage.getItem("end"), 10) || null;
+        if(end != null) data.endInput = new Date(end);
+    }
+
     initData();
+    backupFromLocalStorage()
     updateInputFields();
     calculate();
     updateOutputFields();
 
     setEventListeners();
-
-    //TODO store doys date in local storage refersh if date is different
-
-
 
 </script>
 
