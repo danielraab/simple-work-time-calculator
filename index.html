@@ -12,111 +12,128 @@
 </head>
 <body class="bg-light">
 
-    <div class="container">
-        <main>
-            <div class="py-5 text-center">
-                <h2>Work Time Calculator</h2>
-                <p class="lead">Calculate your working time or the time you have to work.</p>
+<div class="container">
+    <main>
+        <div class="py-5 text-center">
+            <h2>Work Time Calculator</h2>
+            <p class="lead">Calculate your working time or the time you have to work.</p>
+        </div>
+
+        <div class="row g-5">
+            <div class="col-md-6 col-lg-6">
+                <form id="mainForm" class="needs-validation" novalidate>
+                    <div class="row justify-content-md-center">
+                        <div class="col-sm-7 mb-3">
+                            <label for="workDate" class="form-label">Date</label>
+                            <div class="input-group">
+                                <input lang="de" type="date" class="form-control" id="workDate" placeholder="" value="" required>
+                                <button id="btnWorkDateToday" class="btn btn-outline-secondary" type="button">Today</button>
+                            </div>
+                            <div class="invalid-feedback">
+                                Valid date is required.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row justify-content-md-center">
+                        <div class="col-sm-7 mb-3">
+                            <label for="startTime" class="form-label">Start time</label>
+                            <div class="input-group">
+                                <button id="btnStartTimeClear" class="btn btn-outline-secondary" type="button">Clear</button>
+                                <input type="time" class="form-control" id="startTime" placeholder="" value="" required>
+                                <button id="btnStartTimeNow" class="btn btn-outline-secondary" type="button">Now</button>
+                            </div>
+                            <div class="invalid-feedback">
+                                Valid time is required.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row justify-content-md-center">
+                        <div class="col-sm-7 mb-3">
+                            <label for="endTime" class="form-label">End time</label>
+                            <div class="input-group">
+                                <button id="btnEndTimeClear" class="btn btn-outline-secondary" type="button">Clear</button>
+                                <input type="time" class="form-control" id="endTime" placeholder="" value="" required>
+                                <button id="btnEndTimeNow" class="btn btn-outline-secondary" type="button">Now</button>
+                            </div>
+                            <div class="invalid-feedback">
+                                Valid time is required.
+                            </div>
+                        </div>
+                    </div>
+                </form>
             </div>
 
-            <div class="row g-5">
-                <div class="col-md-6 col-lg-6">
-                    <form class="needs-validation" novalidate>
-                        <div class="row justify-content-md-center">
-                            <div class="col-sm-6">
-                                <label for="workDate" class="form-label">Date</label>
-                                <input lang="de" type="date" class="form-control" id="workDate" placeholder="" value="" required>
-                                <div class="invalid-feedback">
-                                    Valid date is required.
+            <div class="col-md-6 col-lg-6 order-md-last">
+                <div class="row justify-content-md-center">
+                    <div class="col-sm-10">
+                        <h4 class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="text-primary">Your working time</span>
+                            <!--                        <span class="badge bg-primary rounded-pill">3</span>-->
+                        </h4>
+                        <ul class="list-group mb-3">
+                            <li class="list-group-item d-flex justify-content-between lh-sm">
+                                <div>
+                                    <h6 class="my-0">Date</h6>
+                                    <small class="text-muted">Date of working</small>
                                 </div>
-                            </div>
-                        </div>
-                        <div class="row justify-content-md-center">
-                            <div class="col-sm-6">
-                                <label for="startTime" class="form-label">Start time</label>
-                                <input type="time" class="form-control" id="startTime" placeholder="" value="" required>
-                                <div class="invalid-feedback">
-                                    Valid time is required.
+                                <span class="text-muted" id="outputDate">Montag 10. Juli 2021</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between lh-sm">
+                                <div>
+                                    <h6 class="my-0">Start</h6>
+                                    <small class="text-muted">Time of start</small>
                                 </div>
-                            </div>
-                        </div>
-                        <div class="row justify-content-md-center">
-                            <div class="col-sm-6">
-                                <label for="endTime" class="form-label">End time</label>
-                                <input type="time" class="form-control" id="endTime" placeholder="" value="" required>
-                                <div class="invalid-feedback">
-                                    Valid time is required.
+                                <span class="text-muted" id="outputStart">8:00</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between lh-sm">
+                                <div>
+                                    <h6 class="my-0">End</h6>
+                                    <small class="text-muted">Time of ending</small>
                                 </div>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-
-                <div class="col-md-6 col-lg-6 order-md-last">
-                    <div class="row justify-content-md-center">
-                        <div class="col-sm-10">
-                            <h4 class="d-flex justify-content-between align-items-center mb-3">
-                                <span class="text-primary">Your working time</span>
-        <!--                        <span class="badge bg-primary rounded-pill">3</span>-->
-                            </h4>
-                            <ul class="list-group mb-3">
-                        <li class="list-group-item d-flex justify-content-between lh-sm">
-                            <div>
-                                <h6 class="my-0">Date</h6>
-                                <small class="text-muted">Date of working</small>
-                            </div>
-                            <span class="text-muted" id="outputDate">Montag 10. Juli 2021</span>
-                        </li>
-                        <li class="list-group-item d-flex justify-content-between lh-sm">
-                            <div>
-                                <h6 class="my-0">Start</h6>
-                                <small class="text-muted">Time of start</small>
-                            </div>
-                            <span class="text-muted" id="outputStart">8:00</span>
-                        </li>
-                        <li class="list-group-item d-flex justify-content-between lh-sm">
-                            <div>
-                                <h6 class="my-0">End</h6>
-                                <small class="text-muted">Time of ending</small>
-                            </div>
-                            <span class="text-muted" id="outputEnd">17:30</span>
-                        </li>
-                        <li class="list-group-item d-flex justify-content-between bg-light">
-                            <div class="text-danger">
-                                <h6 class="my-0">Pause</h6>
-                                <small>Time discount due to pause</small>
-                            </div>
-                            <span class="text-danger" id="outputPause">-0:35</span>
-                        </li>
-                        <li class="list-group-item d-flex justify-content-between">
-                            <strong>Time</strong>
-                            <strong id="outputTime">9:45</strong>
-                        </li>
-                        <li class="list-group-item d-flex justify-content-between">
-                            <span>Overtime</span>
-                            <span class="text-success" id="outputOvertime">0:45</span>
-                        </li>
-                    </ul>
-                        </div>
+                                <span class="text-muted" id="outputEnd">17:30</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between bg-light">
+                                <div class="text-danger">
+                                    <h6 class="my-0">Pause</h6>
+                                    <small>Time discount due to pause</small>
+                                </div>
+                                <span class="text-danger" id="outputPause">-0:35</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <strong>Time</strong>
+                                <strong id="outputTime">9:45</strong>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Overtime</span>
+                                <span class="text-success" id="outputOvertime">0:45</span>
+                            </li>
+                        </ul>
                     </div>
                 </div>
             </div>
-        </main>
-    </div>
+        </div>
+    </main>
+</div>
 
 
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/js/bootstrap.min.js" integrity="sha384-Atwg2Pkwv9vp0ygtn1JAojH0nYbwNJLPhwyoVbhoPwBhjQPR5VtM2+xf0Uwh9KtT" crossorigin="anonymous"></script>
 <script>
-    let inputDate = document.querySelector("#workDate");
-    let inputStart = document.querySelector("#startTime");
-    let inputEnd = document.querySelector("#endTime");
-    let outputDate = document.querySelector("#outputDate")
-    let outputStart = document.querySelector("#outputStart")
-    let outputEnd = document.querySelector("#outputEnd")
-    let outputPause = document.querySelector("#outputPause")
-    let outputTime = document.querySelector("#outputTime")
-    let outputOvertime = document.querySelector("#outputOvertime")
+    let mainForm = document.getElementById("mainForm");
+    let inputDate = document.getElementById("workDate");
+    let inputStart = document.getElementById("startTime");
+    let inputEnd = document.getElementById("endTime");
+    let outputDate = document.getElementById("outputDate")
+    let outputStart = document.getElementById("outputStart")
+    let outputEnd = document.getElementById("outputEnd")
+    let outputPause = document.getElementById("outputPause")
+    let outputTime = document.getElementById("outputTime")
+    let outputOvertime = document.getElementById("outputOvertime")
+    let btnWorkDateToday = document.getElementById("btnWorkDateToday")
+    let btnStartTimeClear = document.getElementById("btnStartTimeClear")
+    let btnStartTimeNow = document.getElementById("btnStartTimeNow")
+    let btnEndTimeClear = document.getElementById("btnEndTimeClear")
+    let btnEndTimeNow = document.getElementById("btnEndTimeNow")
 
     let dateStringConfig = {
         weekday: 'long', // long, short, narrow
@@ -137,101 +154,223 @@
         // second: 'numeric', // numeric, 2-digit
     };
 
-    const defaultTime = {
-        0: 8.25,
-        1: 8.25,
-        2: 8.25,
-        3: 8.25,
-        4: 6.5
-    }
-
     let data = {
         date: new Date(),
-        start: new Date(),
-        end: null,
-        pause: null,
-        worktime: null, //duration
-        overtime: null
+        startInput: new Date(),
+        startCalc: new Date(),
+        endInput: null,
+        endCalc: null,
+        pauseCalc: null,
+        workDurationCalc: null,  //time between start and end
+        workTimeCalc: null  //time between start and end subtract with the pause
     }
 
     function initData() {
         data.date = new Date();
-        data.start = new Date();
-        data.end = null;
-        data.worktime = null;
-        data.overtime = null;
+        data.startInput = new Date();
+        data.endInput = null;
     }
 
-    function initDefaultWorktime(date) {
-        
+    /**
+     * @param {number} time
+     */
+    function floatToTimeString(time) {
+        let neg = false;
+        if(time < 0) {
+            neg = true;
+            time *= -1;
+        }
+        let hours = time | 0;
+        let min = ((time - hours) * 60) | 0;
+        if(min < 10) min = "0" + min;
+        return (neg ? "-" : "") + hours + ":" + min;
     }
 
-    function getBreakDuration(date, start, timespan) {
-        return 0;
-        //TODO
+    /**
+     * @param {Date} date
+     * @param {number} value
+     */
+    function addFloatToDate(date, value) {
+        let t = date.getTime();
+        t += (value * 3600000);
+        return new Date(t);
     }
 
-    //TODO use local storage
+    /**
+     * @param {Date} date1
+     * @param {Date} date2
+     */
+    function getDiffOffDates(date1, date2) {
+        return (date2.getTime()-date1.getTime()) / 3600000;
+    }
 
-    //TODO store doys date in local storage refersh if date is different
+    /**
+     * @param {Date} date
+     */
+    function getDefaultWorktime(date) {
+        let dayOfWeek = date.getDay();
+        if(dayOfWeek > 0 && dayOfWeek < 5) return 8.25; // Mo - Do
+        else if(dayOfWeek === 5) return 5.5;        //Fr
+        else return 0;
+    }
 
+    /**
+     * @param {Date} date
+     * @param {Date} start
+     * @param {number} workDuration
+     */
+    function getPauseDuration(date, start, workDuration) {
+        let dayOfWeek = date.getDay();
+        let pauseTime = 0.0;
+        let morningBreakTime = new Date(date.toDateString() + " 09:15");
 
+        if(start <= morningBreakTime) pauseTime += 0.25;
+        if(dayOfWeek > 0 && dayOfWeek < 5) pauseTime += 0.5; // Mo - Do
+        else if(dayOfWeek === 5 && workDuration > 6) pauseTime = 0.5;    //Fr
+
+        return pauseTime;
+    }
+
+    function calculate() {
+        data.startCalc = data.endCalc = data.pauseCalc = data.workDurationCalc = data.workTimeCalc = null;
+
+        if (data.date === null) {
+            alert("Please set the Date !!!");
+            return;
+        }
+
+        if (data.startInput === null && data.endInput === null) {
+            console.log("Please set a start or end time !!!");
+
+        } else if(data.startInput !== null && data.endInput === null) {
+            // calculateFromStart2End();
+            data.startCalc = data.startInput;
+            data.workTimeCalc = getDefaultWorktime(data.date);
+            data.pauseCalc = getPauseDuration(data.date, data.startCalc, data.workTimeCalc);
+            data.workDurationCalc = data.workTimeCalc + data.pauseCalc;
+            data.endCalc = addFloatToDate(data.startCalc, data.workDurationCalc);
+
+        } else if(data.startInput !== null && data.endInput !== null) {
+            data.startCalc = new Date(((data.startInput.getTime() / 60000) | 0) * 60000);
+            data.endCalc = new Date(((data.endInput.getTime() / 60000) | 0) * 60000);
+            data.workDurationCalc = getDiffOffDates(data.startCalc, data.endCalc);
+            if(data.workDurationCalc < 0) data.workDurationCalc += 24;
+            data.pauseCalc = getPauseDuration(data.date, data.startCalc, data.workDurationCalc);
+            data.workTimeCalc = data.workDurationCalc - data.pauseCalc;
+
+        } else if(data.startInput === null && data.endInput !== null) {
+            data.endCalc = data.endInput;
+            data.workTimeCalc = getDefaultWorktime(data.date);
+            let tempStart = addFloatToDate(data.endCalc, -data.workTimeCalc);
+            data.pauseCalc = getPauseDuration(data.date, tempStart, data.workTimeCalc);
+            data.workDurationCalc = data.workTimeCalc + data.pauseCalc;
+            data.startCalc = addFloatToDate(data.endCalc, -data.workDurationCalc);
+        }
+    }
+
+    function readFromFields() {
+        data.date = inputDate.valueAsDate;
+        if(data.date == null) {
+            data.startInput = null;
+            data.endInput = null;
+            throw new TypeError("date is not set !");
+        }
+
+        if(inputStart.value !== "")
+            data.startInput = new Date(data.date.toDateString()+" "+inputStart.value);
+        else data.startInput = null;
+
+        if(inputEnd.value !== "")
+            data.endInput = new Date(data.date.toDateString()+" "+inputEnd.value);
+        else data.endInput = null;
+
+        if(data.startInput == null && data.endInput == null)
+            throw TypeError("start and end are not set !");
+    }
 
 
     /**
      * only after loading (load from local storage)
      */
     function updateInputFields() {
-        console.log(data.date.getD);
-        inputDate.value = data.date.toISOString().substr(0, 10);
-        inputStart.value = data.start.getHours()+":"+data.start.getMinutes()+":00";
+        inputDate.value = data.date?.toISOString().substr(0, 10) ?? "";
+
+        if(data.startInput !== null)
+            inputStart.value = data.startInput.getHours().toString().padStart(2, '0')+":"+data.startInput.getMinutes().toString().padStart(2, '0')+":00";
+        else inputStart.value = "";
+
+        if(data.endInput !== null)
+            inputEnd.value = data.endInput.getHours().toString().padStart(2, '0')+":"+data.endInput.getMinutes().toString().padStart(2, '0')+":00";
+        else inputEnd.value = "";
+
+        if(data.startInput == null && data.endInput == null)
+            throw TypeError("start and end are not set !");
     }
-    updateInputFields();
 
     function updateOutputFields() {
-        outputDate.innerHTML = data.date.toLocaleString("default", dateStringConfig);
-        outputStart.innerHTML = data.start.toLocaleString("default", timeStringConfig);
-        outputEnd.innerHTML = data.end?.toLocaleString("default", timeStringConfig) ?? "todo";
+        outputDate.innerHTML = data.date?.toLocaleString("default", dateStringConfig) ?? null;
+        outputStart.innerHTML = data.startCalc?.toLocaleString("default", timeStringConfig) ?? "";
+        outputEnd.innerHTML = data.endCalc?.toLocaleString("default", timeStringConfig) ?? "";
+        outputPause.innerHTML = data.pauseCalc === null ? "" : floatToTimeString(data.pauseCalc);
+        outputTime.innerHTML = floatToTimeString(data.workTimeCalc);
+        let overtime = floatToTimeString(data.workTimeCalc-getDefaultWorktime(data.date))
+        outputOvertime.innerHTML = overtime;
+        outputOvertime.classList = "";
+        if(overtime > 0) outputOvertime.classList.add("text-success");
+        else if(overtime < 0) outputOvertime.classList.add("text-danger");
     }
+
+
+    function dateOrTimeChanged() {
+        console.log("dateOrTimeChanged");
+        try {
+            readFromFields();
+            calculate();
+            updateOutputFields();
+            mainForm.classList.remove("was-validated");
+        } catch(e) {
+            mainForm.classList.add("was-validated")
+            console.log("error in dateOrTimeChanged: " + e.message);
+        }
+    }
+
+    function dateOrTimeWasSet() {
+        console.log("dateOrTimeChanged");
+        try {
+            updateInputFields();
+            calculate();
+            updateOutputFields();
+            mainForm.classList.remove("was-validated");
+        } catch(e) {
+            mainForm.classList.add("was-validated")
+            console.log("error in dateOrTimeWasSet: " + e.message);
+        }
+    }
+
+    function setEventListeners() {
+        inputDate.addEventListener("change", obj => {dateOrTimeChanged()});
+        inputStart.addEventListener("change", obj => {dateOrTimeChanged()});
+        inputEnd.addEventListener("change", obj => {dateOrTimeChanged()});
+        btnWorkDateToday.addEventListener("click", obj => {data.date = new Date(); dateOrTimeWasSet(); });
+        btnStartTimeClear.addEventListener("click", obj => {data.startInput = null; dateOrTimeWasSet(); });
+        btnStartTimeNow.addEventListener("click", obj => {data.startInput = new Date(); dateOrTimeWasSet(); });
+        btnEndTimeClear.addEventListener("click", obj => {data.endInput = null; dateOrTimeWasSet(); });
+        btnEndTimeNow.addEventListener("click", obj => {data.endInput = new Date(); dateOrTimeWasSet(); });
+    }
+
+
+    //TODO use local storage
+    initData();
+    updateInputFields();
+    calculate();
     updateOutputFields();
 
+    setEventListeners();
 
-    function calculate() {
-        
-    }
-
-
-    function dateTimeChanged(obj) {
-        data.date = inputDate.valueAsDate;
-
-        try {
-            let t = inputStart.value.split(":");
-            data.start.setHours(t[0]);
-            data.start.setMinutes(t[1]);
-            data.start.setSeconds(0);
-        } catch {
-            data.start = null;
-            console.log("TODO error updating start from input")
-        }
-
-        try {
-            t = inputEnd.value.split(":");
-            console.log(t);
-            data.end.setHours(t[0]);
-            data.end.setMinutes(t[1]);
-            data.end.setSeconds(0);
-        } catch {
-            data.end = null;
-            console.log("TODO error updating end from input")
-        }
-
-        calculate();
-        updateOutputFields();
-    }
+    //TODO store doys date in local storage refersh if date is different
 
 
-    inputDate.addEventListener("change", obj => dateTimeChanged(obj));
-    inputStart.addEventListener("change", obj => dateTimeChanged(obj));
+
 </script>
 
 </body>
