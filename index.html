@@ -182,8 +182,8 @@
             neg = true;
             time *= -1;
         }
-        let hours = time | 0;
-        let min = ((time - hours) * 60) | 0;
+        let hours = Math.trunc(time);
+        let min = Math.round((time - hours) * 60);
         if(min < 10) min = "0" + min;
         return (neg ? "-" : "") + hours + ":" + min;
     }
@@ -254,8 +254,8 @@
             data.endCalc = addFloatToDate(data.startCalc, data.workDurationCalc);
 
         } else if(data.startInput !== null && data.endInput !== null) {
-            data.startCalc = new Date(((data.startInput.getTime() / 60000) | 0) * 60000);
-            data.endCalc = new Date(((data.endInput.getTime() / 60000) | 0) * 60000);
+            data.startCalc = new Date(Math.round((data.startInput.getTime() / 60000)) * 60000);
+            data.endCalc = new Date(Math.round((data.endInput.getTime() / 60000)) * 60000);
             data.workDurationCalc = getDiffOffDates(data.startCalc, data.endCalc);
             if(data.workDurationCalc < 0) data.workDurationCalc += 24;
             data.pauseCalc = getPauseDuration(data.date, data.startCalc, data.workDurationCalc);
@@ -355,7 +355,7 @@
      * @param {number} roundMs
      */
     function roundTime(dateTime, roundMs) {
-        return ((dateTime.getTime()/roundMs) | 0) * roundMs;
+        return Math.round((dateTime.getTime()/roundMs)) * roundMs;
     }
 
     /**
