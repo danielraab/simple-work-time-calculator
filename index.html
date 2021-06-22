@@ -135,6 +135,8 @@
     let btnEndTimeClear = document.getElementById("btnEndTimeClear")
     let btnEndTimeNow = document.getElementById("btnEndTimeNow")
 
+    const wheelTimeFactorMS = 300000;
+
     let dateStringConfig = {
         weekday: 'long', // long, short, narrow
         day: 'numeric', // numeric, 2-digit
@@ -325,7 +327,6 @@
 
 
     function dateOrTimeChanged() {
-        console.log("dateOrTimeChanged");
         try {
             readFromFields();
             calculate();
@@ -338,7 +339,6 @@
     }
 
     function dateOrTimeWasSet() {
-        console.log("dateOrTimeChanged");
         try {
             updateInputFields();
             calculate();
@@ -350,10 +350,46 @@
         }
     }
 
+    /**
+     * @param {Date} dateTime
+     * @param {number} roundMs
+     */
+    function roundTime(dateTime, roundMs) {
+        return ((dateTime.getTime()/roundMs) | 0) * roundMs;
+    }
+
+    /**
+     * @param {WheelEvent} event
+     */
+    function wheelStartHandler(event) {
+        if(data.startInput != null && event.deltaY !== 0) {
+            event.preventDefault();
+            let time = roundTime(data.startInput, wheelTimeFactorMS);
+
+            if (event.deltaY < 0) data.startInput = new Date(time + wheelTimeFactorMS);
+            else data.startInput = new Date(time - wheelTimeFactorMS);
+        }
+    }
+
+    /**
+     * @param {WheelEvent} event
+     */
+    function wheelEndHandler(event) {
+        if(data.endInput != null && event.deltaY !== 0) {
+            event.preventDefault();
+            let time = roundTime(data.endInput, wheelTimeFactorMS);
+
+            if (event.deltaY < 0) data.endInput = new Date(time + wheelTimeFactorMS);
+            else data.endInput = new Date(time - wheelTimeFactorMS);
+        }
+    }
+
     function setEventListeners() {
         inputDate.addEventListener("change", obj => {dateOrTimeChanged()});
         inputStart.addEventListener("change", obj => {dateOrTimeChanged()});
+        inputStart.addEventListener("wheel", event => {wheelStartHandler(event); dateOrTimeWasSet();})
         inputEnd.addEventListener("change", obj => {dateOrTimeChanged()});
+        inputEnd.addEventListener("wheel", event => {wheelEndHandler(event); dateOrTimeWasSet();})
         btnWorkDateToday.addEventListener("click", obj => {data.date = new Date(); dateOrTimeWasSet(); });
         btnStartTimeClear.addEventListener("click", obj => {data.startInput = null; dateOrTimeWasSet(); });
         btnStartTimeNow.addEventListener("click", obj => {data.startInput = new Date(); dateOrTimeWasSet(); });
@@ -380,6 +416,7 @@
         let end = parseInt(window.localStorage.getItem("end"), 10) || null;
         if(end != null) data.endInput = new Date(end);
     }
+
 
     initData();
     backupFromLocalStorage()
