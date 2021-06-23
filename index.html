@@ -22,7 +22,7 @@
         <div class="row g-5">
             <div class="col-md-6 col-lg-6">
                 <form id="mainForm" class="needs-validation" novalidate>
-                    <div class="row justify-content-md-center">
+                    <div class="row justify-content-center">
                         <div class="col-sm-7 mb-3">
                             <label for="workDate" class="form-label">Date</label>
                             <div class="input-group">
@@ -34,7 +34,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row justify-content-md-center">
+                    <div class="row justify-content-center">
                         <div class="col-sm-7 mb-3">
                             <label for="startTime" class="form-label">Start time</label>
                             <div class="input-group">
@@ -47,7 +47,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row justify-content-md-center">
+                    <div class="row justify-content-center">
                         <div class="col-sm-7 mb-3">
                             <label for="endTime" class="form-label">End time</label>
                             <div class="input-group">
@@ -60,11 +60,21 @@
                             </div>
                         </div>
                     </div>
+                    <div class="row justify-content-center">
+                        <div class="col-sm-7 mb-3">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <label for="workTimeRange" class="form-label">Work time</label>
+                                <div id="workTimeRangeDisplay" class="fw-bold">0:00</div>
+                                <button id="btnWorkTimeDefault" class="btn btn-outline-secondary" type="button">Default</button>
+                            </div>
+                            <input type="range" class="form-range" id="workTimeRange" min="5" max="12" step="0.25" >
+                        </div>
+                    </div>
                 </form>
             </div>
 
             <div class="col-md-6 col-lg-6 order-md-last">
-                <div class="row justify-content-md-center">
+                <div class="row justify-content-center">
                     <div class="col-sm-10">
                         <h4 class="d-flex justify-content-between align-items-center mb-3">
                             <span class="text-primary">Your working time</span>
@@ -123,17 +133,20 @@
     let inputDate = document.getElementById("workDate");
     let inputStart = document.getElementById("startTime");
     let inputEnd = document.getElementById("endTime");
-    let outputDate = document.getElementById("outputDate")
-    let outputStart = document.getElementById("outputStart")
-    let outputEnd = document.getElementById("outputEnd")
-    let outputPause = document.getElementById("outputPause")
-    let outputTime = document.getElementById("outputTime")
-    let outputOvertime = document.getElementById("outputOvertime")
-    let btnWorkDateToday = document.getElementById("btnWorkDateToday")
-    let btnStartTimeClear = document.getElementById("btnStartTimeClear")
-    let btnStartTimeNow = document.getElementById("btnStartTimeNow")
-    let btnEndTimeClear = document.getElementById("btnEndTimeClear")
-    let btnEndTimeNow = document.getElementById("btnEndTimeNow")
+    let inputWorkTime = document.getElementById("workTimeRange");
+    let inputWorkTimeDisplay = document.getElementById("workTimeRangeDisplay");
+    let outputDate = document.getElementById("outputDate");
+    let outputStart = document.getElementById("outputStart");
+    let outputEnd = document.getElementById("outputEnd");
+    let outputPause = document.getElementById("outputPause");
+    let outputTime = document.getElementById("outputTime");
+    let outputOvertime = document.getElementById("outputOvertime");
+    let btnWorkDateToday = document.getElementById("btnWorkDateToday");
+    let btnStartTimeClear = document.getElementById("btnStartTimeClear");
+    let btnStartTimeNow = document.getElementById("btnStartTimeNow");
+    let btnEndTimeClear = document.getElementById("btnEndTimeClear");
+    let btnEndTimeNow = document.getElementById("btnEndTimeNow");
+    let btnWorkTimeDefault = document.getElementById("btnWorkTimeDefault");
 
     const wheelTimeFactorMS = 300000;
 
@@ -164,6 +177,7 @@
         endCalc: null,
         pauseCalc: null,
         workDurationCalc: null,  //time between start and end
+        workTimeInput: null,
         workTimeCalc: null  //time between start and end subtract with the pause
     }
 
@@ -171,6 +185,7 @@
         data.date = new Date();
         data.startInput = new Date();
         data.endInput = null;
+        data.workTimeInput = getWorktime(data.date);
     }
 
     /**
@@ -204,6 +219,16 @@
      */
     function getDiffOffDates(date1, date2) {
         return (date2.getTime()-date1.getTime()) / 3600000;
+    }
+
+    /**
+     * @param {Date} date
+     */
+    function getWorktime(date) {
+        if(data.workTimeInput === null)
+            return getDefaultWorktime(date);
+        else
+            return data.workTimeInput;
     }
 
     /**
@@ -248,7 +273,7 @@
         } else if(data.startInput !== null && data.endInput === null) {
             // calculateFromStart2End();
             data.startCalc = data.startInput;
-            data.workTimeCalc = getDefaultWorktime(data.date);
+            data.workTimeCalc = getWorktime(data.date);
             data.pauseCalc = getPauseDuration(data.date, data.startCalc, data.workTimeCalc);
             data.workDurationCalc = data.workTimeCalc + data.pauseCalc;
             data.endCalc = addFloatToDate(data.startCalc, data.workDurationCalc);
@@ -263,7 +288,7 @@
 
         } else if(data.startInput === null && data.endInput !== null) {
             data.endCalc = data.endInput;
-            data.workTimeCalc = getDefaultWorktime(data.date);
+            data.workTimeCalc = getWorktime(data.date);
             let tempStart = addFloatToDate(data.endCalc, -data.workTimeCalc);
             data.pauseCalc = getPauseDuration(data.date, tempStart, data.workTimeCalc);
             data.workDurationCalc = data.workTimeCalc + data.pauseCalc;
@@ -289,10 +314,28 @@
             data.endInput = new Date(data.date.toDateString()+" "+inputEnd.value);
         else data.endInput = null;
 
+        data.workTimeInput = parseFloat(inputWorkTime.value);
+
+        updateInputWorkTimeDisplay();
+
         if(data.startInput == null && data.endInput == null)
             throw TypeError("start and end are not set !");
     }
 
+    function updateInputWorkTimeDisplay() {
+
+        if(data.startInput !== null && data.endInput !== null) {
+            inputWorkTime.disabled = true;
+            inputWorkTimeDisplay.classList.remove("fw-bold");
+            inputWorkTimeDisplay.classList.add("text-muted");
+        } else {
+            inputWorkTime.value = data.workTimeInput;
+            inputWorkTime.disabled = false;
+            inputWorkTimeDisplay.innerHTML = floatToTimeString(data.workTimeInput);
+            inputWorkTimeDisplay.classList.remove("text-muted");
+            inputWorkTimeDisplay.classList.add("fw-bold");
+        }
+    }
 
     /**
      * only after loading (load from local storage)
@@ -308,6 +351,8 @@
             inputEnd.value = data.endInput.getHours().toString().padStart(2, '0')+":"+data.endInput.getMinutes().toString().padStart(2, '0')+":00";
         else inputEnd.value = "";
 
+        updateInputWorkTimeDisplay();
+
         if(data.startInput == null && data.endInput == null)
             throw TypeError("start and end are not set !");
     }
@@ -318,7 +363,7 @@
         outputEnd.innerHTML = data.endCalc?.toLocaleString("default", timeStringConfig) ?? "";
         outputPause.innerHTML = data.pauseCalc === null ? "" : floatToTimeString(data.pauseCalc);
         outputTime.innerHTML = floatToTimeString(data.workTimeCalc);
-        let overtime = (data.workTimeCalc-getDefaultWorktime(data.date));
+        let overtime = (data.workTimeCalc-getWorktime(data.date));
         outputOvertime.innerHTML = floatToTimeString(overtime);
         outputOvertime.classList = "";
         if(overtime > 0) outputOvertime.classList.add("text-success");
@@ -390,11 +435,14 @@
         inputStart.addEventListener("wheel", event => {wheelStartHandler(event); dateOrTimeWasSet();})
         inputEnd.addEventListener("change", obj => {dateOrTimeChanged()});
         inputEnd.addEventListener("wheel", event => {wheelEndHandler(event); dateOrTimeWasSet();})
+        inputWorkTime.addEventListener("change", obj => {dateOrTimeChanged();});
+        inputWorkTime.addEventListener("input", obj => {dateOrTimeChanged();});
         btnWorkDateToday.addEventListener("click", obj => {data.date = new Date(); dateOrTimeWasSet(); });
         btnStartTimeClear.addEventListener("click", obj => {data.startInput = null; dateOrTimeWasSet(); });
         btnStartTimeNow.addEventListener("click", obj => {data.startInput = new Date(); dateOrTimeWasSet(); });
         btnEndTimeClear.addEventListener("click", obj => {data.endInput = null; dateOrTimeWasSet(); });
         btnEndTimeNow.addEventListener("click", obj => {data.endInput = new Date(); dateOrTimeWasSet(); });
+        btnWorkTimeDefault.addEventListener("click", obj => {data.workTimeInput = getDefaultWorktime(data.date); dateOrTimeWasSet();});
     }
 
     function updateLocalStorage() {
@@ -406,6 +454,9 @@
 
         if(data.endInput !== null) window.localStorage.setItem("end", data.endInput.getTime().toString());
         else window.localStorage.removeItem("end");
+
+        if(data.workTimeInput !== null) window.localStorage.setItem("workTime", data.workTimeInput.toString());
+        else window.localStorage.removeItem("workTime");
     }
 
     function backupFromLocalStorage() {
@@ -415,6 +466,8 @@
         if(start != null) data.startInput = new Date(start);
         let end = parseInt(window.localStorage.getItem("end"), 10) || null;
         if(end != null) data.endInput = new Date(end);
+        let worktime = parseFloat(window.localStorage.getItem("workTime")) || null;
+        if(worktime != null) data.workTimeInput = worktime;
     }
 
 
