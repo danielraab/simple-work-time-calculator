@@ -110,7 +110,7 @@
                                 <span class="text-danger" id="outputPause">no time</span>
                             </li>
                             <li class="list-group-item d-flex justify-content-between">
-                                <strong>Time</strong>
+                                <strong>Worktime</strong>
                                 <strong id="outputTime">no time</strong>
                             </li>
                             <li class="list-group-item d-flex justify-content-between">
@@ -363,7 +363,7 @@
         outputEnd.innerHTML = data.endCalc?.toLocaleString("default", timeStringConfig) ?? "";
         outputPause.innerHTML = data.pauseCalc === null ? "" : floatToTimeString(data.pauseCalc);
         outputTime.innerHTML = floatToTimeString(data.workTimeCalc);
-        let overtime = (data.workTimeCalc-getWorktime(data.date));
+        let overtime = (data.workTimeCalc-getDefaultWorktime(data.date));
         outputOvertime.innerHTML = floatToTimeString(overtime);
         outputOvertime.classList = "";
         if(overtime > 0) outputOvertime.classList.add("text-success");
