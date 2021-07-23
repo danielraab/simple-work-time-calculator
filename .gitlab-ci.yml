@@ -46,6 +46,6 @@ deploy-job:      # This job runs in the deploy stage.
   script:
     - echo "Deploying application..."
 
-    - lftp -e "open ftp.draab.at; user $FTP_USERNAME $FTP_PASSWORD; mirror -X .* -X .*/ --reverse --verbose --delete ./ worktime/; bye"
+    - lftp -e "open a2e67.netcup.net; user $FTP_USERNAME $FTP_PASSWORD; mirror -X .* -X .*/ --reverse --verbose --delete ./ worktime/; bye"
 
     - echo "Application successfully deployed."
