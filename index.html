@@ -280,7 +280,9 @@
 
         } else if(data.startInput !== null && data.endInput !== null) {
             data.startCalc = new Date(Math.round((data.startInput.getTime() / 60000)) * 60000);
+            data.startCalc.setFullYear(2000,1,1);
             data.endCalc = new Date(Math.round((data.endInput.getTime() / 60000)) * 60000);
+            data.endCalc.setFullYear(2000,1,1);
             data.workDurationCalc = getDiffOffDates(data.startCalc, data.endCalc);
             if(data.workDurationCalc < 0) data.workDurationCalc += 24;
             data.pauseCalc = getPauseDuration(data.date, data.startCalc, data.workDurationCalc);
